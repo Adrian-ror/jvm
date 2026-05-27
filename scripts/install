@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# jvm — Java Version Manager
+# Universal installer wrapper for all platforms
+#
+# Automatically detects the operating system and invokes the appropriate installer.
+# Supports: Windows (PowerShell), Linux, macOS
+#
+# Usage:
+#   ./scripts/install
+#   bash <(curl -fsSL https://raw.githubusercontent.com/yourname/jvm/main/scripts/install)
+#
+# Environment Variables:
+#   JVM_INSTALL_DIR    Override installation directory (default: ~/.jvm/bin)
+#   JVM_SKIP_TEST      Skip post-install verification (default: false)
+#
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+OS_TYPE="$(uname -s)"
+
+case "$OS_TYPE" in
+  MINGW64*|MSYS*|CYGWIN*)
+    # Windows environments
+    echo "→ Running Windows installer…"
+    pwsh -NoProfile -Command "& {$(cat "$SCRIPT_DIR/install.ps1")}"
+    ;;
+  *)
+    # Unix-like: Linux, macOS, BSD
+    echo "→ Running Unix installer…"
+    bash "$SCRIPT_DIR/install.sh"
+    ;;
+esac

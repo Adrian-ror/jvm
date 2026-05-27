@@ -1,0 +1,157 @@
+#!/usr/bin/env bash
+# jvm — Java Version Manager
+# Quick reference and help guide
+#
+# Display this with: jvm-help
+
+cat << 'EOF'
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║                     jvm — Java Version Manager                              ║
+║                      Quick Reference Guide v1.0                             ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌─ INSTALLATION PATHS ─────────────────────────────────────────────────────────┐
+│                                                                              │
+│  Linux/macOS:   ~/.jvm/bin/jvm                                             │
+│  Windows:       %USERPROFILE%\.jvm\bin\jvm.exe                             │
+│  Versions:      ~/.jvm/versions/java-<VERSION>-<VENDOR>/                   │
+│  Config:        ~/.jvm/config.json                                         │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ ESSENTIAL COMMANDS ────────────────────────────────────────────────────────┐
+│                                                                              │
+│  jvm --version              Display jvm version                            │
+│  jvm --help                 Show all commands and options                  │
+│  jvm list-remote            List available JDK versions from vendors       │
+│  jvm list                   List installed JDK versions                    │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ INSTALLING JDKs ──────────────────────────────────────────────────────────┐
+│                                                                              │
+│  jvm install 21             Install latest JDK 21                          │
+│  jvm install 17.0.6         Install specific version 17.0.6                │
+│  jvm install 21 --lts       Install latest LTS version                     │
+│  jvm install 21 --vendor adoptium   Install from specific vendor           │
+│                                                                              │
+│  Supported vendors: adoptium, corretto, zulu                               │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ SWITCHING & MANAGING VERSIONS ─────────────────────────────────────────────┐
+│                                                                              │
+│  jvm use 21                 Activate JDK 21 (current shell + system)       │
+│  jvm default 21             Set default JDK version globally               │
+│  jvm current                Show currently active JDK                      │
+│  jvm which 21               Show installation path for JDK 21              │
+│  jvm uninstall 17           Remove JDK 17                                  │
+│                                                                              │
+│  Note: Use 'jvm use' for temporary switching, 'jvm default' for permanent │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ VERSION SPECIFICATION ────────────────────────────────────────────────────┐
+│                                                                              │
+│  21              Latest Java 21 release                                    │
+│  21.0.1          Specific patch version                                    │
+│  lts             Latest Long-Term Support (LTS) version                    │
+│  latest          Latest available version                                  │
+│                                                                              │
+│  Supported major versions: 8, 11, 17, 21, 23, ...                         │
+│  (Use 'jvm list-remote' to see what's available)                           │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ SHELL INTEGRATION ────────────────────────────────────────────────────────┐
+│                                                                              │
+│  Automatic directory-based switching:                                      │
+│                                                                              │
+│    Create .java-version file in project:                                   │
+│    $ echo "21" > .java-version                                             │
+│                                                                              │
+│    jvm automatically activates JDK 21 when entering that directory         │
+│                                                                              │
+│  Supported shells: bash, zsh, fish, PowerShell                             │
+│                                                                              │
+│  Initialize with: jvm init <shell>                                         │
+│    $ jvm init bash | source /dev/stdin  # bash/zsh                         │
+│    $ jvm init fish | source             # fish                             │
+│    $ jvm init powershell | Out-String | Invoke-Expression  # PowerShell    │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ VERIFICATION & TROUBLESHOOTING ───────────────────────────────────────────┐
+│                                                                              │
+│  Verify installation:                                                      │
+│    $ java -version           Show Java version from active JDK             │
+│    $ echo $JAVA_HOME         Should point to ~/.jvm/versions/...          │
+│    $ which java              Should be in active JDK path                  │
+│                                                                              │
+│  List installed versions:                                                  │
+│    $ jvm list                Shows all installed JDKs with current marked  │
+│                                                                              │
+│  Update jvm itself:                                                        │
+│    $ ./scripts/install.sh    (on Linux/macOS)                              │
+│    $ .\scripts\install.ps1   (on Windows)                                  │
+│                                                                              │
+│  Uninstall jvm completely:                                                │
+│    $ ./scripts/uninstall.sh  (on Linux/macOS)                              │
+│    $ .\scripts\uninstall.ps1 (on Windows)                                  │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ QUICK START EXAMPLE ──────────────────────────────────────────────────────┐
+│                                                                              │
+│  1. List available versions:                                               │
+│     $ jvm list-remote                                                      │
+│                                                                              │
+│  2. Install Java 21:                                                       │
+│     $ jvm install 21                                                       │
+│                                                                              │
+│  3. Activate it:                                                           │
+│     $ jvm use 21                                                           │
+│                                                                              │
+│  4. Verify:                                                                │
+│     $ java -version                                                        │
+│     openjdk version "21.0.1" 2023-10-17                                   │
+│                                                                              │
+│  5. Install another version:                                               │
+│     $ jvm install 17                                                       │
+│                                                                              │
+│  6. Switch between them:                                                   │
+│     $ jvm use 21  # Java 21                                                │
+│     $ jvm use 17  # Java 17                                                │
+│                                                                              │
+│  7. Set a default:                                                         │
+│     $ jvm default 21                                                       │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ ENVIRONMENT VARIABLES ────────────────────────────────────────────────────┐
+│                                                                              │
+│  JAVA_HOME          Points to active JDK installation                      │
+│  JVM_INSTALL_DIR    Override default installation directory                │
+│  JVM_SKIP_TEST      Skip installation verification (for scripts)           │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌─ DOCUMENTATION ────────────────────────────────────────────────────────────┐
+│                                                                              │
+│  Full help:        jvm --help                                              │
+│  Installation:     cat docs/INSTALLATION.md                                │
+│  Architecture:     cat docs/ARCHITECTURE.md                                │
+│  Troubleshooting:  cat docs/TECHNICAL.md                                   │
+│  Contribution:     cat CONTRIBUTING.md                                     │
+│  Changelog:        cat CHANGELOG.md                                        │
+│                                                                              │
+│  GitHub:  https://github.com/yourname/jvm                                  │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+For more information, visit: https://github.com/yourname/jvm
+
+═══════════════════════════════════════════════════════════════════════════════
+EOF

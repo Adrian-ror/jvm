@@ -1,0 +1,4 @@
+[fmt]
+# Line width for comments and strings
+comment_width = 100
+normalize_comments = true

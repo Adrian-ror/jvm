@@ -1,0 +1,24 @@
+# Rust/Cargo
+/target/
+**/*.rs.bk
+# Note: Cargo.lock is intentionally committed for binary crates
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+
+# OS
+Thumbs.db
+*.exe
+*.dll
+*.dylib
+*.so
+
+# jvm specific
+.jvm/
+.config/jvm/

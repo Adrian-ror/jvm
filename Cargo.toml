@@ -1,0 +1,86 @@
+[package]
+name = "jvm"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+authors = ["Adrian-ror"]
+description = "Java Version Manager — fast, modern JDK manager inspired by nvm"
+license = "MIT"
+repository = "https://github.com/Adrian-ror/jvm"
+homepage = "https://github.com/Adrian-ror/jvm"
+documentation = "https://github.com/Adrian-ror/jvm/tree/main/docs"
+readme = "README.md"
+keywords = ["java", "jdk", "version-manager", "cli", "temurin"]
+categories = ["command-line-utilities", "development-tools"]
+include = [
+    "src/**/*.rs",
+    "Cargo.toml",
+    "LICENSE",
+    "README.md",
+]
+
+[[bin]]
+name = "jvm"
+path = "src/main.rs"
+
+[dependencies]
+# CLI argument parsing
+clap = { version = "4", features = ["derive", "color", "wrap_help"] }
+
+# HTTP client — async, TLS included
+reqwest = { version = "0.12", default-features = false, features = [
+  "rustls-tls",
+  "json",
+  "stream",
+] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Progress bar
+indicatif = { version = "0.17", features = ["tokio"] }
+
+# Terminal color / styling
+console = "0.15"
+
+# Archive extraction
+flate2 = "1"
+tar = "0.4"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+# Temporary files
+tempfile = "3"
+
+# Async utilities
+futures-util = "0.3"
+
+# Windows directory junctions
+[target.'cfg(windows)'.dependencies]
+junction = "1"
+
+# Cross-platform dirs
+dirs = "5"
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Symlink / fs helpers
+fs_extra = "1"
+
+# Version parsing
+semver = "1"
+
+# System locale detection
+sys-locale = "0.3"
+
+[profile.release]
+opt-level = "z"        # Optimise for size
+lto = true             # Link-time optimisation
+codegen-units = 1
+panic = "abort"
+strip = true           # Strip debug symbols
